@@ -1,0 +1,161 @@
+{
+  "invoices": [
+    {
+      "file": "inv_01.json",
+      "status": "ready",
+      "notes": "Matched and validated. Waiting for staff approval.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_02.json",
+      "status": "needs_review",
+      "notes": "Subtotal 2800.00 differs from line amounts totaling 2750.00. Total 2825.00 differs from merchandise, charges and tax totaling 2775.00.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_03.csv",
+      "status": "duplicate",
+      "notes": "Duplicate of submission #1 for the same vendor and invoice number.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_04.json",
+      "status": "ready",
+      "notes": "Matched and validated. Waiting for staff approval.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_05.json",
+      "status": "unsupported",
+      "notes": "MEMO requires separate handling outside purchase receiving.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_06.csv",
+      "status": "needs_review",
+      "notes": "Line 2 has unmapped code HS-CG-FS. Verify and select a SKU on the vendor's PO. Line 3 has unmapped code HS-JR5-SS. Verify and select a SKU on the vendor's PO.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_07.json",
+      "status": "needs_review",
+      "notes": "Line 1 unit PR needs verification. Catalog expects each. Line 2 unit PR needs verification. Catalog expects each. Line 2 needs an open PO for this vendor and SKU. Check PO-2026-043. PO-2026-043 EAR-3002 quantity 3 exceeds 2 remaining.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_08.json",
+      "status": "needs_review",
+      "notes": "Line 1 unit price 4536.00 differs from PO cost 4200.00.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_09.json",
+      "status": "needs_review",
+      "notes": "Line 1 needs one certificate per item. Found 2 for 3.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_10.json",
+      "status": "needs_review",
+      "notes": "Line 1 unit DWT needs verification. Catalog expects gram. Line 1 unit price 74.65 differs from PO cost 48.00.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_11.json",
+      "status": "unsupported",
+      "notes": "CREDIT_MEMO requires separate handling outside purchase receiving.",
+      "received_lines": []
+    },
+    {
+      "file": "inv_12.csv",
+      "status": "ready",
+      "notes": "Matched and validated. Waiting for staff approval.",
+      "received_lines": []
+    }
+  ],
+  "inventory": {
+    "CHN-2001": "4",
+    "CHN-2002": "3",
+    "CHN-2003": "5",
+    "CHN-2004": "8",
+    "CHN-2005": "10",
+    "CHN-2006": "1",
+    "CHN-2007": "1",
+    "DIA-5001": "2",
+    "DIA-5002": "1",
+    "DIA-5003": "1",
+    "DIA-5004": "0",
+    "DIA-5005": "150",
+    "EAR-3001": "6",
+    "EAR-3002": "2",
+    "EAR-3003": "12",
+    "EAR-3004": "5",
+    "EAR-3005": "2",
+    "EAR-3006": "4",
+    "FND-4001": "30",
+    "FND-4002": "18",
+    "FND-4003": "250",
+    "FND-4004": "800",
+    "FND-4005": "20",
+    "FND-4006": "60",
+    "FND-4007": "200",
+    "FND-4008": "40",
+    "MTL-6001": "120",
+    "MTL-6002": "40",
+    "MTL-6003": "500",
+    "MTL-6004": "300",
+    "MTL-6005": "25",
+    "MTL-6006": "400",
+    "RNG-1001": "6",
+    "RNG-1002": "5",
+    "RNG-1003": "3",
+    "RNG-1004": "2",
+    "RNG-1005": "2",
+    "RNG-1006": "1",
+    "RNG-1007": "24",
+    "RNG-1008": "4"
+  },
+  "purchase_orders": {
+    "PO-2026-029": {
+      "DIA-5003": "0"
+    },
+    "PO-2026-031": {
+      "CHN-2001": "0",
+      "CHN-2003": "0",
+      "CHN-2004": "0"
+    },
+    "PO-2026-034": {
+      "RNG-1001": "0",
+      "RNG-1002": "0",
+      "RNG-1005": "0"
+    },
+    "PO-2026-036": {
+      "FND-4001": "0",
+      "FND-4003": "0",
+      "FND-4006": "0"
+    },
+    "PO-2026-038": {
+      "FND-4004": "0",
+      "MTL-6003": "0",
+      "MTL-6004": "0"
+    },
+    "PO-2026-040": {
+      "FND-4005": "0",
+      "FND-4008": "0"
+    },
+    "PO-2026-041": {
+      "EAR-3001": "0",
+      "EAR-3006": "0",
+      "RNG-1006": "0"
+    },
+    "PO-2026-043": {
+      "EAR-3002": "0"
+    },
+    "PO-2026-044": {
+      "DIA-5001": "0"
+    },
+    "PO-2026-045": {
+      "MTL-6001": "0"
+    }
+  }
+}
