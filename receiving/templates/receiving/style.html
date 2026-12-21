@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #202925; background: #f5f7f5; font: 16px/1.5 system-ui, sans-serif }
+header { background: #172e23; color: white; padding: 1rem max(1rem, calc((100% - 78rem)/2)) }
+nav { display: flex; gap: .75rem 1.4rem; flex-wrap: wrap }
+nav a { color: white }
+main { max-width: 80rem; margin: auto; padding: 0 1rem 2rem }
+section, article, fieldset { background: white; border: 1px solid #ccd7ce; padding: 1rem; margin: 0 0 1rem }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere }
+h2:first-child { margin-top: 0 }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start }
+.columns > * { min-width: 0 }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem }
+label { display: block }
+input, select, textarea, button { font: inherit }
+input, select, textarea { max-width: 100%; padding: .3rem .45rem }
+label input, label select, label textarea { display: block; width: 100% }
+button { border: 1px solid #294d39; background: #294d39; color: white; padding: .4rem .8rem; cursor: pointer }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem }
+.actions .reject { color: #5e2525; background: white; border-color: #5e2525 }
+a { color: #24543b }
+.issues { border-left: 4px solid #a85808 }
+pre { margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem }
+table { width: 100%; border-collapse: collapse }
+th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #ccd7ce }
+tr:last-child td { border-bottom: 0 }
+.table-scroll { overflow-x: auto }
+@media (max-width: 55rem) { .columns { grid-template-columns: 1fr } }

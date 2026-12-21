@@ -17,8 +17,10 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 INSTALLED_APPS = ["receiving"]
 MIDDLEWARE = [
+    "receiving.middleware.LocalRequestsMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
 ]
+ROOT_URLCONF = "receiving.urls"
 WSGI_APPLICATION = "receiving.wsgi.application"
 TEMPLATES = [
     {

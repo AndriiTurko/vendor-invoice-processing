@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Vendor Invoice Receiving</title>
+  <style>{% include "receiving/style.html" %}</style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="{% url 'invoice-list' %}">Invoices</a>
+      <a href="{% url 'inventory' %}">Inventory</a>
+      <a href="{% url 'purchase-orders' %}">Purchase orders</a>
+    </nav>
+  </header>
+  <main>
+    <h1>{{ title }}</h1>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

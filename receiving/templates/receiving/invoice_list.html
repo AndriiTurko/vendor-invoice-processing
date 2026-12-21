@@ -1,0 +1,34 @@
+{% extends "receiving/base.html" %}
+{% block content %}
+  <section>
+    <h2>Upload invoice</h2>
+    <form action="{% url 'upload' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ upload_form.file.errors }}
+      {{ upload_form.file.label_tag }}
+      {{ upload_form.file }}
+      <div class="actions"><button>Submit for review</button></div>
+    </form>
+  </section>
+  <section>
+    <h2>Submissions</h2>
+    {% if submissions %}
+      <div class="table-scroll"><table>
+        <thead><tr>
+          <th scope="col">File</th><th scope="col">Invoice number</th>
+          <th scope="col">Vendor</th><th scope="col">Status</th>
+        </tr></thead>
+        <tbody>
+          {% for invoice, status_label in submissions %}
+            <tr>
+              <td><a href="{% url 'invoice-detail' invoice.pk %}">{{ invoice.filename }}</a></td>
+              <td>{{ invoice.invoice_number }}</td><td>{{ invoice.vendor.name }}</td><td>{{ status_label }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% else %}
+      <p>No invoices submitted.</p>
+    {% endif %}
+  </section>
+{% endblock %}

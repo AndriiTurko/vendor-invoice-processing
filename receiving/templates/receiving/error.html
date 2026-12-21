@@ -1,0 +1,7 @@
+{% extends "receiving/base.html" %}
+{% block content %}
+  <p>{{ message }}</p>
+  {% if invoice_id %}
+    <p><a href="{% url 'invoice-detail' invoice_id %}">View current invoice</a></p>
+  {% endif %}
+{% endblock %}

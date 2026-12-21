@@ -1,0 +1,26 @@
+{% extends "receiving/base.html" %}
+{% block content %}
+  {% for order in orders %}
+    <section>
+      <h2>{{ order.po_number }}</h2>
+      <p><strong>Vendor</strong> {{ order.vendor.name }}<br>
+        <strong>Status</strong> {{ order.status }}<br>
+        <strong>Date</strong> {{ order.order_date }}<br>
+        <strong>Currency</strong> {{ order.currency }}</p>
+      <div class="table-scroll"><table>
+        <thead><tr>
+          <th scope="col">SKU</th><th scope="col">Unit</th><th scope="col">Ordered</th>
+          <th scope="col">Received</th><th scope="col">Remaining</th><th scope="col">Unit cost</th>
+        </tr></thead>
+        <tbody>
+          {% for line in order.lines %}
+            <tr>
+              <td>{{ line.item_id }}</td><td>{{ line.item.unit }}</td><td>{{ line.qty_ordered }}</td>
+              <td>{{ line.qty_received }}</td><td>{{ line.remaining }}</td><td>{{ line.unit_cost }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+  {% endfor %}
+{% endblock %}

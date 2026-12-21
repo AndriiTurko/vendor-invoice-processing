@@ -1,0 +1,5 @@
+<div class="fields">
+  {% for field in fields %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{{ field }}</label>
+  {% endfor %}
+</div>

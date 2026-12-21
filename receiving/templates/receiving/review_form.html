@@ -1,0 +1,40 @@
+<p>Save any corrections before approving.</p>
+<p><strong>Vendor as supplied</strong> {{ document.vendor|default:"Omitted" }}<br>
+  <strong>PO reference as supplied</strong> {{ document.po_reference|default:"Omitted" }}</p>
+<form action="{% url 'invoice-action' invoice.pk 'save' %}" method="post">
+  {% csrf_token %}
+  {{ review_form.version }}
+  <datalist id="catalog-skus">
+    {% for sku, name in catalog_items %}<option value="{{ sku }}" label="{{ name }}"></option>{% endfor %}
+  </datalist>
+  <datalist id="po-numbers">
+    {% for number, status in candidate_orders %}<option value="{{ number }}" label="{{ status }}"></option>{% endfor %}
+  </datalist>
+  {% include "receiving/review_fields.html" with fields=review_form.header %}
+  {% if review_form.charges %}
+    <h3>Charges</h3>
+    {% include "receiving/review_fields.html" with fields=review_form.charges %}
+  {% endif %}
+  <h3>Merchandise</h3>
+  {% for line, fields, matches in review_lines %}
+    <fieldset>
+      <legend>Line {{ forloop.counter }} · {{ line.item_code }}</legend>
+      <p>{{ line.description }}</p>
+      {% if matches %}
+        <p>{% for label, value in matches %}<strong>{{ label }}</strong> {{ value }}<br>{% endfor %}</p>
+      {% endif %}
+      {% include "receiving/review_fields.html" %}
+    </fieldset>
+  {% endfor %}
+  <div class="actions">
+    <button>Save corrections</button>
+    <button formaction="{% url 'invoice-action' invoice.pk 'approve' %}">Approve saved values and receive</button>
+  </div>
+</form>
+<div class="actions">
+  <form action="{% url 'invoice-action' invoice.pk 'reject' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="version" value="{{ invoice.version }}">
+    <button class="reject">Reject invoice</button>
+  </form>
+</div>

@@ -1,0 +1,15 @@
+{% extends "receiving/base.html" %}
+{% block content %}
+  <section>
+    <div class="table-scroll"><table>
+      <thead><tr>
+        <th scope="col">SKU</th><th scope="col">Item</th><th scope="col">On hand</th><th scope="col">Unit</th>
+      </tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr><td>{{ item.sku }}</td><td>{{ item.name }}</td><td>{{ item.on_hand }}</td><td>{{ item.unit }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+{% endblock %}

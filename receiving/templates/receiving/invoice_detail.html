@@ -1,0 +1,59 @@
+{% extends "receiving/base.html" %}
+{% block content %}
+  <p><strong>Status</strong> {{ status_label }}<br>
+    <strong>Invoice number</strong> {{ invoice.invoice_number }}</p>
+  {% if invoice.duplicate_of_id %}
+    <p><a href="{% url 'invoice-detail' invoice.duplicate_of_id %}">View the earlier submission</a></p>
+  {% endif %}
+  {% if notice %}<p role="status">{{ notice }}</p>{% endif %}
+  {% if invoice.issues %}
+    <section class="issues">
+      <h2>Review notes</h2>
+      <ul>{% for issue in invoice.issues %}<li>{{ issue }}</li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+  <div class="columns">
+    <article>
+      <h2>Vendor original</h2>
+      <pre>{{ original }}</pre>
+    </article>
+    <article>
+      <h2>Interpreted invoice</h2>
+      {% if review_form %}
+        {% include "receiving/review_form.html" %}
+      {% elif document %}
+        <p>{% for label, value in header %}<strong>{{ label }}</strong> {{ value|default_if_none:"" }}<br>{% endfor %}</p>
+        {% for line in lines %}
+          <fieldset>
+            <legend>Line {{ forloop.counter }} · {{ line.line.item_code }}</legend>
+            <p>{{ line.line.description }}</p>
+            <p>{% for label, value in line.fields %}<strong>{{ label }}</strong> {{ value|default_if_none:"" }}<br>{% endfor %}</p>
+          </fieldset>
+        {% endfor %}
+      {% else %}
+        <p>No interpretation available.</p>
+      {% endif %}
+    </article>
+  </div>
+  {% if receipt_lines %}
+    <section>
+      <h2>Posted receipt</h2>
+      <div class="table-scroll"><table>
+        <thead><tr>
+          <th scope="col">SKU</th><th scope="col">Received</th><th scope="col">Unit</th>
+          <th scope="col">Unit cost</th><th scope="col">Currency</th>
+          <th scope="col">PO</th><th scope="col">Certificates</th>
+        </tr></thead>
+        <tbody>
+          {% for line in receipt_lines %}
+            <tr>
+              <td>{{ line.item_id }}</td><td>{{ line.quantity }}</td><td>{{ line.unit }}</td>
+              <td>{{ line.unit_cost }}</td><td>{{ line.currency }}</td><td>{{ line.po_number|default_if_none:"" }}</td>
+              <td>{% for certificate in line.certificate_set.all %}{{ certificate.number }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+  {% endif %}
+{% endblock %}
